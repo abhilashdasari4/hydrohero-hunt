@@ -1,0 +1,6 @@
+{
+  "name": "SipStreak: HydroHero Hunt",
+  "description": "A gamified collaborative hydration platform with personal tracking, team squad challenges, caffeine offset math, virtual plant companion, and campus refill mapping.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

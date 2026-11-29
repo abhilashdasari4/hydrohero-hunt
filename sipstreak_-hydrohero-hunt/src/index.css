@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f3f8ff;
+    color: #0b162c;
+  }
+
+  .dark body,
+  html.dark body {
+    background-color: #070e1d;
+    color: #f0f6ff;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes wave-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes wave-slide-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes droplet-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes plant-sway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-wave-slow {
+  animation: wave-slide 7s linear infinite;
+}
+
+.animate-wave-fast {
+  animation: wave-slide-reverse 4.8s linear infinite;
+}
+
+.animate-droplet {
+  animation: droplet-float 3.2s ease-in-out infinite;
+}
+
+.animate-plant-sway {
+  transform-origin: bottom center;
+  animation: plant-sway 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-slow,
+  .animate-wave-fast,
+  .animate-droplet,
+  .animate-plant-sway {
+    animation: none !important;
+  }
+}
+
+/* Leaflet map fixes for dark mode and stacking */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
